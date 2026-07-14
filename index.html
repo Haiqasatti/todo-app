@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskFlow - Modern To-Do App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="app" id="app">
+
+      <!-- Header -->
+      <header class="app__header">
+        <div class="app__title-group">
+          <h1 class="app__title">TaskFlow</h1>
+          <p class="app__subtitle">
+            Stay organized and focused.
+          </p>
+        </div>
+      </header>
+
+      <!-- Task Form -->
+      <section class="app__form-section" aria-labelledby="task-form-title">
+
+        <h2 id="task-form-title" class="visually-hidden">
+          Add a new task
+        </h2>
+
+        <form id="task-form" class="task-form">
+
+          <label class="task-form__field" for="task-input">
+            <span class="task-form__label">Task</span>
+
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              placeholder="What needs to be done?"
+              required
+            />
+          </label>
+
+          <label class="task-form__field" for="priority-select">
+            <span class="task-form__label">Priority</span>
+
+            <select id="priority-select" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+
+          <label class="task-form__field" for="due-date-input">
+            <span class="task-form__label">Due Date</span>
+
+            <input
+              id="due-date-input"
+              name="dueDate"
+              type="date"
+            />
+          </label>
+
+          <button
+            id="add-task-btn"
+            class="task-form__submit"
+            type="submit"
+          >
+            Add Task
+          </button>
+
+        </form>
+      </section>
+
+      <!-- Search & Filters -->
+      <section class="app__controls" aria-labelledby="controls-title">
+
+        <h2 id="controls-title" class="visually-hidden">
+          Task controls
+        </h2>
+
+        <label class="control-group" for="search-input">
+
+          <span class="control-group__label">
+            Search
+          </span>
+
+          <input
+            id="search-input"
+            type="search"
+            placeholder="Search tasks..."
+          />
+
+        </label>
+
+        <div
+          class="control-group"
+          role="group"
+          aria-label="Task Filters"
+        >
+
+          <span class="control-group__label">
+            Filter
+          </span>
+
+          <div class="filter-buttons">
+
+            <button
+              id="filter-all-btn"
+              class="filter-btn active"
+              data-filter="all"
+              type="button"
+            >
+              All
+            </button>
+
+            <button
+              id="filter-active-btn"
+              class="filter-btn"
+              data-filter="active"
+              type="button"
+            >
+              Active
+            </button>
+
+            <button
+              id="filter-completed-btn"
+              class="filter-btn"
+              data-filter="completed"
+              type="button"
+            >
+              Completed
+            </button>
+
+          </div>
+
+        </div>
+
+        <label class="control-group" for="sort-select">
+
+          <span class="control-group__label">
+            Sort
+          </span>
+
+          <select id="sort-select">
+
+            <option value="newest">
+              Newest
+            </option>
+
+            <option value="oldest">
+              Oldest
+            </option>
+
+            <option value="priority">
+              Priority
+            </option>
+
+          </select>
+
+        </label>
+
+      </section>
+
+      <!-- Statistics -->
+      <section class="app__stats">
+
+        <div class="stat-card">
+          <span>Total Tasks</span>
+          <strong id="total-tasks-count">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Completed</span>
+          <strong id="completed-tasks-count">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>Remaining</span>
+          <strong id="remaining-tasks-count">0</strong>
+        </div>
+
+      </section>
+
+      <!-- Notifications -->
+      <div
+        id="success-message"
+        class="message message--success"
+        hidden
+      ></div>
+
+      <div
+        id="error-message"
+        class="message message--error"
+        hidden
+      ></div>
+
+      <!-- Empty State -->
+      <section
+        id="empty-state"
+        class="empty-state"
+      >
+        <p>
+          No tasks yet.
+          Add your first task to get started.
+        </p>
+      </section>
+
+      <!-- Task List -->
+      <section class="app__tasks">
+
+        <ul
+          id="task-list"
+          class="task-list"
+        ></ul>
+
+      </section>
+
+      <!-- Action Buttons -->
+      <section class="app__actions">
+
+        <button
+          id="clear-completed-btn"
+          class="action-btn"
+          type="button"
+        >
+          Clear Completed
+        </button>
+
+        <button
+          id="clear-all-btn"
+          class="action-btn action-btn--danger"
+          type="button"
+        >
+          Clear All
+        </button>
+
+      </section>
+
+      <!-- Confirmation Modal -->
+      <div
+        id="confirmation-modal"
+        class="confirmation-modal"
+        hidden
+      >
+
+        <div class="confirmation-modal__content">
+
+          <h2 id="modal-title">
+            Confirm Action
+          </h2>
+
+          <p id="modal-message">
+            Are you sure you want to continue?
+          </p>
+
+          <div class="confirmation-modal__actions">
+
+            <button
+              id="confirm-action-btn"
+              class="action-btn action-btn--danger"
+              type="button"
+            >
+              Confirm
+            </button>
+
+            <button
+              id="cancel-action-btn"
+              class="action-btn"
+              type="button"
+            >
+              Cancel
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <footer class="app__footer">
+      <p>
+        Small tasks. Big accomplishments.
+      </p>
+    </footer>
+
+    <script src="script.js"></script>
+
+  </body>
+</html>

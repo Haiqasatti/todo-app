@@ -1,0 +1,106 @@
+/* --- 1. DESIGN SYSTEM --- */
+:root {
+  --bg-app: #0d0f15;
+  --bg-surface: #1e293b;
+  --bg-input: #111827;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --danger: #ef4444;
+  --border: #334155;
+  --radius-lg: 14px;
+  --radius-md: 8px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+body { 
+  background-color: var(--bg-app); 
+  color: var(--text-main); 
+  min-height: 100vh; 
+  display: flex; 
+  flex-direction: column; 
+  align-items: center; 
+  padding: 40px 20px; 
+}
+
+.app { 
+  width: 100%; 
+  max-width: 520px; 
+  flex: 1; /* Pushes the footer to the bottom */
+  display: flex; 
+  flex-direction: column; 
+  gap: 20px; 
+}
+
+/* --- 2. COMPONENTS --- */
+.app__header { text-align: center; margin-bottom: 5px; }
+.app__title { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+.app__subtitle { color: var(--text-muted); }
+
+.task-form, .app__controls, .stat-card, .task-item, .empty-state {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+}
+
+/* --- 3. INPUTS & FILTERS --- */
+input, select {
+  height: 46px; padding: 0 14px; background-color: var(--bg-input);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+  color: var(--text-main); width: 100%;
+}
+
+.task-form__submit {
+  width: 100%;
+  height: 54px;
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.task-form__submit:hover { background-color: var(--primary-hover); }
+.task-form__submit:active { transform: scale(0.98); }
+
+.filter-buttons {
+  display: flex; background-color: var(--bg-input);
+  border: 1px solid var(--border); border-radius: var(--radius-md); padding: 4px;
+}
+.filter-btn {
+  flex: 1; height: 36px; background: transparent; border: none;
+  color: var(--text-muted); cursor: pointer; font-weight: 600;
+}
+.filter-btn.active { background-color: var(--primary); color: white; border-radius: 6px; }
+
+/* --- 4. STATS & LIST --- */
+.app__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.stat-card { text-align: center; }
+.stat-card strong { display: block; font-size: 1.5rem; color: var(--primary); }
+
+.task-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.task-item { display: flex; justify-content: space-between; align-items: center; }
+
+/* --- 5. ACTION BUTTONS & FOOTER --- */
+.app__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.action-btn {
+  height: 46px; background-color: var(--bg-surface);
+  border: 1px solid var(--border); color: var(--text-main);
+  border-radius: var(--radius-md); cursor: pointer; font-weight: 600;
+}
+.action-btn--danger { border-color: var(--danger); color: var(--danger); }
+
+.app__footer { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 20px; padding-bottom: 20px; }
+
+/* --- 6. HIDE MODAL --- */
+.confirmation-modal { display: none !important; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; }
